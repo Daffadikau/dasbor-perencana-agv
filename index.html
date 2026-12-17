@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda — Dasbor T3</title>
+<link rel="stylesheet" href="aset/dasbor.css">
+</head>
+<body>
+<header class="kepala">
+  <div class="kepala-isi">
+    <a class="merek" href="index.html">Dasbor T3 <small>perencana gerak AGV</small></a>
+    <nav class="utama" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="hasil.html">Hasil simulasi</a>
+      <a href="video.html">Video ilustrasi</a>
+      <a href="putar.html">Pemutar ulang</a>
+      <a href="tentang.html">Batasan</a>
+    </nav>
+    <button type="button" class="tombol-sumber" aria-pressed="false">Tampilkan sumber</button>
+  </div>
+</header>
+
+<main>
+  <p class="label-atas">Skripsi Tema 3 · Teknik Komputer UPI Kampus Cibiru</p>
+  <h1>Rancang Bangun Perencana Gerak Berbasis MPPI untuk Penghindaran Pekerja dan Forklift pada AGV Holonomik di Gudang</h1>
+
+  <p class="lead">Penelitian ini merancang perencana gerak lokal untuk AGV holonomik (roda mecanum) bergarpu yang berbagi lorong gudang dengan pekerja dan forklift.
+  Masalah utamanya adalah ketidakpastian gerak agen: prediksi yang terlalu yakin mendorong robot melintas terlalu dekat, sedangkan daerah ketidakpastian yang terlalu konservatif membuat robot berhenti (<i>freezing robot problem</i>).
+  Perencana merangkai prediksi lintasan multimodal, region ketidakpastian dari prediksi conformal, MPPI berbasis sampel, dan penyaring <i>inevitable collision state</i> (ICS).
+  Hipotesis, metrik, dan rencana analisis dibekukan sebelum data konfirmatori dibangkitkan; rancangan akhir dibandingkan dengan rancangan awalnya di simulasi gudang, dan waktu komputasinya di mikrokomputer diukur tersendiri.</p>
+  <p class="kecil redup">Diringkas dari naskah proposal (<code>draf_rev491.md</code>, subbab 1.1 dan 1.2). Rancangan awal = v5-minimal, rancangan akhir = v6-base (padanan istilah di Lampiran B naskah).</p>
+
+  <section class="panel status" aria-labelledby="judul-status">
+    <p class="label-atas" id="judul-status">Status</p>
+    <ul>
+      <li><strong>Hasil simulasi v6 dibekukan.</strong> <span data-tok="ns_status_run"></span></li>
+      <li><strong>RM3 (mikrokomputer) belum diukur.</strong> <span data-tok="ns_rm3_protokol"></span></li>
+      <li>Rincian angka di halaman <a href="hasil.html">Hasil simulasi</a>; video di halaman <a href="video.html">Video ilustrasi</a> adalah ilustrasi, bukan data konfirmatori.</li>
+    </ul>
+  </section>
+
+  <h2>Rumusan masalah</h2>
+  <p class="kecil redup">Dikutip apa adanya dari naskah (subbab 1.2).</p>
+  <ol class="rm">
+    <li><span data-tok="ns_rm1"></span></li>
+    <li><span data-tok="ns_rm2"></span></li>
+    <li><span data-tok="ns_rm3"></span></li>
+  </ol>
+
+  <h2>Alur satu siklus perencana</h2>
+  <figure class="sedang">
+    <div class="gambar"><a href="aset/gbr_3_2_pipeline.png" title="Buka gambar ukuran penuh"><img src="aset/gbr_3_2_pipeline.png" alt="Diagram alur satu siklus perencana: observasi agen, prediksi multimodal, region conformal, MPPI dan urutan kandidat teratas, penyaring ICS, lalu perintah kecepatan; bila tidak ada kandidat lolos, robot mengerem lurus." loading="lazy"></a></div>
+    <figcaption>Diagram alur satu siklus perencana (<code>visual/pipeline/gbr_3_2_pipeline.png</code>). Lingkaran bernomor menandai komponen yang diubah dari rancangan awal ke rancangan akhir; komponen lain sama di kedua rancangan.</figcaption>
+  </figure>
+</main>
+
+<footer class="kaki"><span data-meta></span> Dasbor statis, berjalan luring dari file://.</footer>
+<script src="data/hasil.js"></script>
+<script src="aset/dasbor.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video ilustrasi — Dasbor T3</title>
+<link rel="stylesheet" href="aset/dasbor.css">
+</head>
+<body>
+<header class="kepala">
+  <div class="kepala-isi">
+    <a class="merek" href="index.html">Dasbor T3 <small>perencana gerak AGV</small></a>
+    <nav class="utama" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="hasil.html">Hasil simulasi</a>
+      <a href="video.html" aria-current="page">Video ilustrasi</a>
+      <a href="putar.html">Pemutar ulang</a>
+      <a href="tentang.html">Batasan</a>
+    </nav>
+    <button type="button" class="tombol-sumber" aria-pressed="false">Tampilkan sumber</button>
+  </div>
+</header>
+
+<main>
+  <h1>Video ilustrasi</h1>
+
+  <section class="panel peringatan" aria-labelledby="judul-peringatan">
+    <p class="label-atas" id="judul-peringatan">Ilustrasi, bukan data konfirmatori</p>
+    <p>Semua video di halaman ini memakai seed uji kering atau skenario buatan dengan kode v6 beku. Tidak ada seed, dataset, atau hasil konfirmatori yang dipakai, dan video tidak mendukung klaim kinerja apa pun; angka hasil ada di halaman <a href="hasil.html">Hasil simulasi</a>.</p>
+    <p><strong>Catatan jujur:</strong> pada video ini rancangan akhir (v6) <strong>dominan berhenti aman</strong> (direm penyaring ICS, lalu melanjutkan rute), <strong>bukan menghindar menyamping</strong>. Gerak menyamping yang tampak kecil dan singkat. Sebagian kejadian berhenti di simulator ini terjadi tanpa agen sama sekali (kunci putar kotak di simpul; lihat <a href="tentang.html">Batasan</a>).</p>
+    <p class="kecil">Batasan simulasi yang wajib disebut saat video ditayangkan: pekerja dan forklift diputar ulang dari rekaman dan tidak bereaksi terhadap robot, sehingga dapat saling tumpang-tindih dan menembus robot yang sedang diam (kontak pasif, artefak replay); simulator kinematik ideal tanpa dinamika motor dan slip; gudang tanpa tembok; persepsi = posisi benar ditambah derau.</p>
+  </section>
+
+  <p class="kecil redup">Di setiap video, panel kiri = rancangan awal (v5-minimal), panel kanan = rancangan akhir (v6-base, holonomik); kedua panel menjalani episode dan kerumunan yang sama. Robot digambar sebagai kotak dengan arah hadap; pekerja = cakram hijau, forklift = kotak oranye; lingkaran di sekitar titik prediksi = region conformal; titik merah pada lintasan = langkah rem ICS.</p>
+
+  <h2>Episode penuh dua panel</h2>
+  <article class="panel kartu-video">
+    <span class="label-ilustrasi">ILUSTRASI, BUKAN DATA KONFIRMATORI</span>
+    <video controls preload="metadata" playsinline poster="aset/video/video_v6_frame_seed9004.png" aria-label="Video episode penuh dua panel, seed ilustrasi 9004">
+      <source src="aset/video/video_v6_dua_panel.mp4" type="video/mp4">
+      Peramban tidak dapat memutar video ini. Buka <a href="aset/video/video_v6_dua_panel.mp4">berkas MP4</a> langsung.
+    </video>
+    <p>Episode penuh dari seed ilustrasi 9004, diputar 2× waktu nyata. Episode dipilih dengan skor simetris (porsi langkah ketika tepat satu robot bergerak) yang ditetapkan dan dicap sebelum metrik dibaca, sehingga tidak memihak lengan mana pun. Di episode ini kedua rancangan bergantian berhenti dan bergerak.</p>
+    <p class="kecil redup">Pada seed uji kering lain arah selisihnya berbeda, jadi episode ini tidak mewakili arah maupun besar efek. Rekaman tidak mengubah perilaku simulator (jalan berperekam identik dengan jalan tanpa perekaman). Sumber: <code>README_VIDEO_V6.md</code>.</p>
+  </article>
+
+  <h2>Klip sorotan</h2>
+  <article class="panel kartu-video">
+    <span class="label-ilustrasi">ILUSTRASI, BUKAN DATA KONFIRMATORI</span>
+    <video controls preload="metadata" playsinline poster="aset/video/video_v6_sorotan_frame.png" aria-label="Klip sorotan dari episode seed ilustrasi 9004">
+      <source src="aset/video/video_v6_sorotan.mp4" type="video/mp4">
+      Peramban tidak dapat memutar video ini. Buka <a href="aset/video/video_v6_sorotan.mp4">berkas MP4</a> langsung.
+    </video>
+    <p>Potongan dari episode yang sama, diputar 1×. Jendela dipilih dengan aturan yang dicap sebelum data dihitung (skor gerak lateral rancangan akhir di dekat agen), dan memuat dua perilaku: label «menghindar menyamping» dan label «berhenti aman: ruang menyamping tidak cukup».</p>
+    <p class="kecil redup">Catatan jujur: gerak menyamping rancangan akhir di klip ini kecil dan singkat, sedangkan langkah berhenti oleh penyaring ICS lebih banyak. Label «menghindar menyamping» hanya mengukur gerak lateral di dekat agen dan tidak membuktikan bahwa gerak itu disebabkan agen (sebagian bisa berasal dari penyelarasan arah di simpul). Seorang pekerja tampak menembus robot rancangan awal karena agen replay tidak bereaksi terhadap robot. Satu episode seed uji kering. Sumber: <code>sorotan/README_SOROTAN.md</code>.</p>
+  </article>
+
+  <h2>Skenario demonstrasi buatan A, B, C</h2>
+  <p>Kerumunan disusun tangan (satu agen bergerak lurus dengan kecepatan tetap), tetapi kode v6 beku, peta, graf rute, dan parameter kedua rancangan sama persis dengan video penuh. Skenario dan kriterianya dicap sebelum episode dijalankan, tanpa amandemen sesudah hasil terlihat.</p>
+  <div class="kisi">
+    <article class="panel kartu-video">
+      <h3>A: pekerja menyeberang di persimpangan</h3>
+      <span class="label-ilustrasi">ILUSTRASI, BUKAN DATA KONFIRMATORI</span>
+      <video controls preload="metadata" playsinline poster="aset/video/demo_A_frame.png" aria-label="Skenario demonstrasi A">
+        <source src="aset/video/demo_A.mp4" type="video/mp4">
+        Buka <a href="aset/video/demo_A.mp4">berkas MP4</a> langsung.
+      </video>
+      <p class="kecil">Pekerja menyeberang tegak lurus di persimpangan. Rancangan akhir praktis tidak menghindar menyamping: ia berhenti aman oleh penyaring ICS tanpa kontak, lalu melanjutkan rute. Rancangan awal, yang lintasannya berbeda, sempat bergerak menyamping beberapa langkah.</p>
+    </article>
+    <article class="panel kartu-video">
+      <h3>B: forklift berlawanan arah</h3>
+      <span class="label-ilustrasi">ILUSTRASI, BUKAN DATA KONFIRMATORI</span>
+      <video controls preload="metadata" playsinline poster="aset/video/demo_B_frame.png" aria-label="Skenario demonstrasi B">
+        <source src="aset/video/demo_B.mp4" type="video/mp4">
+        Buka <a href="aset/video/demo_B.mp4">berkas MP4</a> langsung.
+      </video>
+      <p class="kecil">Forklift datang berlawanan arah di jalur robot. Rancangan akhir berhenti aman tanpa kontak aktif; forklift yang tidak bereaksi kemudian menembus robot yang sudah diam (kontak pasif, artefak replay). Rancangan awal tertahan di simpul dan tidak pernah sampai ke persimpangan, jadi kedua panel tidak menghadapi situasi yang setara.</p>
+    </article>
+    <article class="panel kartu-video">
+      <h3>C: pekerja berpapasan di lorong</h3>
+      <span class="label-ilustrasi">ILUSTRASI, BUKAN DATA KONFIRMATORI</span>
+      <video controls preload="metadata" playsinline poster="aset/video/demo_C_frame.png" aria-label="Skenario demonstrasi C">
+        <source src="aset/video/demo_C.mp4" type="video/mp4">
+        Buka <a href="aset/video/demo_C.mp4">berkas MP4</a> langsung.
+      </video>
+      <p class="kecil">Pekerja berpapasan dengan robot di lorong sempit. Kedua rancangan berhenti aman tanpa kontak aktif; pekerja yang tidak bereaksi menembus robot yang sudah diam (kontak pasif).</p>
+    </article>
+  </div>
+  <p class="kecil redup">Pada jalan nominal tanpa agen, rancangan akhir juga praktis tidak berpindah sejak pertengahan episode; jadi sebagian «berhenti» di simulator ini terjadi tanpa agen sama sekali. Skenario buatan, satu seed rute, agen berlintasan skrip; bukan data evaluasi. Sumber: <code>demo/README_DEMO.md</code>.</p>
+</main>
+
+<footer class="kaki"><span data-meta></span> Video disalin dari <code>~/Downloads/video_v6/</code> dengan md5 dicek lawan MD5SUMS.txt.</footer>
+<script src="data/hasil.js"></script>
+<script src="aset/dasbor.js"></script>
+</body>
+</html>
