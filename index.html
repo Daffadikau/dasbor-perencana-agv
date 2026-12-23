@@ -3,60 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beranda — Dasbor T3</title>
-<link rel="stylesheet" href="aset/dasbor.css">
+<title>Perencana Gerak Holonomik Berbasis MPPI</title>
+<meta name="description" content="Halaman pendukung skripsi Teknik Komputer UPI Kampus Cibiru tentang perencana gerak AGV holonomik di gudang.">
+<style>
+:root{--kertas:#fff;--tinta:#16181a;--abu:#5f6468;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 16px;background:var(--kertas);color:var(--tinta);font:17px/1.55 "Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
+.lembar{max-width:920px;margin:0 auto;border:2px solid var(--tinta)}
+main{padding:28px clamp(16px,4vw,36px) 26px}
+h1,.kop,text{font-family:"DIN Alternate","Bahnschrift","D-DIN","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+h1{font-size:clamp(27px,4.6vw,40px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+p{max-width:66ch;margin:0 0 12px}
+svg{display:block;width:100%;height:auto;border:1px solid var(--tinta);margin:20px 0 8px}
+.ket{color:var(--abu);font-size:15px;margin:0}
+.kop{display:grid;grid-template-columns:1fr;border-top:2px solid var(--tinta)}
+.kop div{padding:9px 14px;border-top:1px solid var(--tinta)}.kop div:first-child{border-top:0}
+.kop small{display:block;color:var(--abu);font-size:13px}
+@media(min-width:720px){.kop{grid-template-columns:1.6fr 1fr .8fr}.kop div{border-top:0;border-left:1px solid var(--tinta)}.kop div:first-child{border-left:0}}
+</style>
 </head>
 <body>
-<header class="kepala">
-  <div class="kepala-isi">
-    <a class="merek" href="index.html">Dasbor T3 <small>perencana gerak AGV</small></a>
-    <nav class="utama" aria-label="Navigasi utama">
-      <a href="index.html" aria-current="page">Beranda</a>
-      <a href="hasil.html">Hasil simulasi</a>
-      <a href="video.html">Video ilustrasi</a>
-      <a href="putar.html">Pemutar ulang</a>
-      <a href="tentang.html">Batasan</a>
-    </nav>
-    <button type="button" class="tombol-sumber" aria-pressed="false">Tampilkan sumber</button>
-  </div>
-</header>
-
+<div class="lembar">
 <main>
-  <p class="label-atas">Skripsi Tema 3 · Teknik Komputer UPI Kampus Cibiru</p>
-  <h1>Rancang Bangun Perencana Gerak Berbasis MPPI untuk Penghindaran Pekerja dan Forklift pada AGV Holonomik di Gudang</h1>
-
-  <p class="lead">Penelitian ini merancang perencana gerak lokal untuk AGV holonomik (roda mecanum) bergarpu yang berbagi lorong gudang dengan pekerja dan forklift.
-  Masalah utamanya adalah ketidakpastian gerak agen: prediksi yang terlalu yakin mendorong robot melintas terlalu dekat, sedangkan daerah ketidakpastian yang terlalu konservatif membuat robot berhenti (<i>freezing robot problem</i>).
-  Perencana merangkai prediksi lintasan multimodal, region ketidakpastian dari prediksi conformal, MPPI berbasis sampel, dan penyaring <i>inevitable collision state</i> (ICS).
-  Hipotesis, metrik, dan rencana analisis dibekukan sebelum data konfirmatori dibangkitkan; rancangan akhir dibandingkan dengan rancangan awalnya di simulasi gudang, dan waktu komputasinya di mikrokomputer diukur tersendiri.</p>
-  <p class="kecil redup">Diringkas dari naskah proposal (<code>draf_rev491.md</code>, subbab 1.1 dan 1.2). Rancangan awal = v5-minimal, rancangan akhir = v6-base (padanan istilah di Lampiran B naskah).</p>
-
-  <section class="panel status" aria-labelledby="judul-status">
-    <p class="label-atas" id="judul-status">Status</p>
-    <ul>
-      <li><strong>Hasil simulasi v6 dibekukan.</strong> <span data-tok="ns_status_run"></span></li>
-      <li><strong>RM3 (mikrokomputer) belum diukur.</strong> <span data-tok="ns_rm3_protokol"></span></li>
-      <li>Rincian angka di halaman <a href="hasil.html">Hasil simulasi</a>; video di halaman <a href="video.html">Video ilustrasi</a> adalah ilustrasi, bukan data konfirmatori.</li>
-    </ul>
-  </section>
-
-  <h2>Rumusan masalah</h2>
-  <p class="kecil redup">Dikutip apa adanya dari naskah (subbab 1.2).</p>
-  <ol class="rm">
-    <li><span data-tok="ns_rm1"></span></li>
-    <li><span data-tok="ns_rm2"></span></li>
-    <li><span data-tok="ns_rm3"></span></li>
-  </ol>
-
-  <h2>Alur satu siklus perencana</h2>
-  <figure class="sedang">
-    <div class="gambar"><a href="aset/gbr_3_2_pipeline.png" title="Buka gambar ukuran penuh"><img src="aset/gbr_3_2_pipeline.png" alt="Diagram alur satu siklus perencana: observasi agen, prediksi multimodal, region conformal, MPPI dan urutan kandidat teratas, penyaring ICS, lalu perintah kecepatan; bila tidak ada kandidat lolos, robot mengerem lurus." loading="lazy"></a></div>
-    <figcaption>Diagram alur satu siklus perencana (<code>visual/pipeline/gbr_3_2_pipeline.png</code>). Lingkaran bernomor menandai komponen yang diubah dari rancangan awal ke rancangan akhir; komponen lain sama di kedua rancangan.</figcaption>
-  </figure>
+<h1>Rancang Bangun Perencana Gerak Holonomik Berbasis MPPI untuk Penghindaran Pekerja dan Forklift di Gudang</h1>
+<p>Penelitian skripsi ini merancang perangkat lunak yang memutuskan gerak robot pengangkut (AGV) setiap 0,1 detik agar terhindar dari pekerja dan forklift. Perencana diuji di simulasi gudang, dan waktu komputasinya diukur di mikrokomputer.</p>
+<p>Hasil dan rekaman pengujian menyusul di halaman ini.</p>
+<svg viewBox="-5.3 -4 10.6 8" role="img" aria-label="Denah gudang simulasi: rak dan garis rute">
+<defs><pattern id="a" width=".13" height=".13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V.13" stroke="#9ba1a4" stroke-width=".035"/></pattern></defs>
+<path d="M-4.25 0.95L-3 0.95M-3 0.95L0 0.95M0 0.95L3 0.95M3 0.95L4.25 0.95M-4.25 -0.95L-3 -0.95M-3 -0.95L0 -0.95M0 -0.95L3 -0.95M3 -0.95L4.25 -0.95M4.25 0.95L4.25 -0.95M-4.25 0.95L-4.25 -0.95M0 2.9L0 2.5M0 2.5L0 0.95M0 0.95L0 -0.95M0 -0.95L0 -2.9M-2.5 -2.9L0 -2.9" fill="none" stroke="#c9cdcf" stroke-width=".02" stroke-dasharray=".22 .06 .04 .06"/>
+<g fill="url(#a)" stroke="#16181a" stroke-width=".025"><rect x="-3.6" y="-2.2" width="2.8" height="0.6"/><rect x="1" y="-2.2" width="2.4" height="0.6"/><rect x="-3.7" y="-0.3" width="3" height="0.6"/><rect x="0.9" y="-0.3" width="2.6" height="0.6"/><rect x="-3.4" y="1.6" width="2.4" height="0.6"/><rect x="0.7" y="1.6" width="3" height="0.6"/><rect x="1.4" y="2.8" width="1.2" height="0.8"/><rect x="-2" y="2.9" width="1.2" height="0.8"/><rect x="2.1" y="-3.8" width="0.8" height="1.2"/><rect x="-4.8" y="-3.8" width="1.2" height="1.2"/><rect x="-4.9" y="1.9" width="0.4" height="0.6"/><rect x="-3.325" y="-2.925" width="0.25" height="0.25"/><rect x="3.275" y="2.375" width="0.25" height="0.25"/></g>
+<path d="M3.9 3.72H4.9M3.9 3.64V3.8M4.9 3.64V3.8" stroke="#16181a" stroke-width=".025"/><text x="4.4" y="3.58" font-size=".24" text-anchor="middle" fill="#16181a">1 m</text>
+</svg>
+<p class="ket">Denah gudang simulasi. Kotak berarsir adalah rak, garis putus-putus adalah rute robot.</p>
 </main>
-
-<footer class="kaki"><span data-meta></span> Dasbor statis, berjalan luring dari file://.</footer>
-<script src="data/hasil.js"></script>
-<script src="aset/dasbor.js"></script>
+<footer class="kop">
+<div><small>Lembaga</small>Teknik Komputer, UPI Kampus Cibiru</div>
+<div><small>Status</small>tahap proposal</div>
+<div><small>Tahun</small>2027</div>
+</footer>
+</div>
 </body>
 </html>
